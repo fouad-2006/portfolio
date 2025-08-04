@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fouad Hamida | Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-black text-blue-400 font-mono">
+
+  <!-- Header -->
+  <header class="text-center py-10">
+    <h1 class="text-4xl font-bold text-blue-500">Fouad Hamida</h1>
+    <p class="text-lg mt-2">Cybersecurity Student & Full Stack Developer</p>
+  </header>
+
+  <!-- Skills Section -->
+  <section class="px-6 py-8">
+    <h2 class="text-3xl font-semibold mb-6 text-center border-b border-blue-700 pb-2">Skills</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Skill Card -->
+      <div class="bg-blue-900 bg-opacity-10 p-5 rounded-xl shadow-md border border-blue-700">
+        <h3 class="text-xl font-semibold mb-2">Python</h3>
+        <div class="w-full bg-blue-800 rounded-full h-3">
+          <div class="bg-blue-400 h-3 rounded-full" style="width: 90%"></div>
+        </div>
+        <p class="text-sm mt-1">Certified — 90%</p>
+      </div>
+
+      <div class="bg-blue-900 bg-opacity-10 p-5 rounded-xl shadow-md border border-blue-700">
+        <h3 class="text-xl font-semibold mb-2">FastAPI</h3>
+        <div class="w-full bg-blue-800 rounded-full h-3">
+          <div class="bg-blue-400 h-3 rounded-full" style="width: 85%"></div>
+        </div>
+        <p class="text-sm mt-1">Certified — 85%</p>
+      </div>
+
+      <div class="bg-blue-900 bg-opacity-10 p-5 rounded-xl shadow-md border border-blue-700">
+        <h3 class="text-xl font-semibold mb-2">JavaScript</h3>
+        <div class="w-full bg-blue-800 rounded-full h-3">
+          <div class="bg-blue-400 h-3 rounded-full" style="width: 80%"></div>
+        </div>
+        <p class="text-sm mt-1">80%</p>
+      </div>
+
+      <div class="bg-blue-900 bg-opacity-10 p-5 rounded-xl shadow-md border border-blue-700">
+        <h3 class="text-xl font-semibold mb-2">HTML</h3>
+        <div class="w-full bg-blue-800 rounded-full h-3">
+          <div class="bg-blue-400 h-3 rounded-full" style="width: 95%"></div>
+        </div>
+        <p class="text-sm mt-1">95%</p>
+      </div>
+
+      <div class="bg-blue-900 bg-opacity-10 p-5 rounded-xl shadow-md border border-blue-700">
+        <h3 class="text-xl font-semibold mb-2">Tailwind CSS</h3>
+        <div class="w-full bg-blue-800 rounded-full h-3">
+          <div class="bg-blue-400 h-3 rounded-full" style="width: 85%"></div>
+        </div>
+        <p class="text-sm mt-1">85%</p>
+      </div>
+
+      <div class="bg-blue-900 bg-opacity-10 p-5 rounded-xl shadow-md border border-blue-700">
+        <h3 class="text-xl font-semibold mb-2">React</h3>
+        <div class="w-full bg-blue-800 rounded-full h-3">
+          <div class="bg-blue-400 h-3 rounded-full" style="width: 75%"></div>
+        </div>
+        <p class="text-sm mt-1">75%</p>
+      </div>
+
+      <div class="bg-blue-900 bg-opacity-10 p-5 rounded-xl shadow-md border border-blue-700">
+        <h3 class="text-xl font-semibold mb-2">Figma</h3>
+        <div class="w-full bg-blue-800 rounded-full h-3">
+          <div class="bg-blue-400 h-3 rounded-full" style="width: 70%"></div>
+        </div>
+        <p class="text-sm mt-1">70%</p>
+      </div>
+
+      <div class="bg-blue-900 bg-opacity-10 p-5 rounded-xl shadow-md border border-blue-700">
+        <h3 class="text-xl font-semibold mb-2">Java</h3>
+        <div class="w-full bg-blue-800 rounded-full h-3">
+          <div class="bg-blue-400 h-3 rounded-full" style="width: 60%"></div>
+        </div>
+        <p class="text-sm mt-1">60%</p>
+      </div>
+
+      <div class="bg-blue-900 bg-opacity-10 p-5 rounded-xl shadow-md border border-blue-700">
+        <h3 class="text-xl font-semibold mb-2">C / C++</h3>
+        <div class="w-full bg-blue-800 rounded-full h-3">
+          <div class="bg-blue-400 h-3 rounded-full" style="width: 60%"></div>
+        </div>
+        <p class="text-sm mt-1">60%</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Me Section -->
+  <section class="px-6 py-10">
+    <h2 class="text-3xl font-semibold mb-6 text-center border-b border-blue-700 pb-2">About Me</h2>
+    <p class="text-center max-w-3xl mx-auto text-blue-300">
+      I'm Fouad Hamida, a passionate Cybersecurity student with certifications in Python and FastAPI. I blend creativity with logic to build secure and modern web applications. I love working on full stack projects and learning new technologies.
+    </p>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="px-6 py-10">
+    <h2 class="text-3xl font-semibold mb-6 text-center border-b border-blue-700 pb-2">Contact</h2>
+    <div class="text-center">
+      <p>Email: <a href="mailto:fouad.www1@gmail.com" class="text-blue-400 underline">fouad.www1@gmail.com</a></p>
+      <p>LinkedIn: <a href="https://linkedin.com/in/fouad-hamida-379495374" class="text-blue-400 underline" target="_blank">fouad-hamida</a></p>
+    </div>
+  </section>
+
+  <footer class="text-center py-4 text-blue-700 text-sm border-t border-blue-700">
+    &copy; 2025 Fouad Hamida. All rights reserved.
+  </footer>
+
+</body>
+</html>
