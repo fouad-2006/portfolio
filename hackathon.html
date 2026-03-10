@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Fouad Hamida — Portfolio | Cybersecurity & Full Stack Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{
+      --primary: #3b82f6;
+      --primary-dark: #2563eb;
+      --secondary: #8b5cf6;
+      --accent: #06b6d4;
+      --success: #10b981;
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-card: rgba(30, 41, 59, 0.5);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.1);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+    .glass {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+    .glass:hover {
+      border-color: rgba(59, 130, 246, 0.3);
+      box-shadow: 0 12px 40px rgba(59, 130, 246, 0.1);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 14px rgba(59, 130, 246, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: rgba(59, 130, 246, 0.1);
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .typing {
+      border-right: 3px solid var(--primary);
+      white-space: nowrap;
+      overflow: hidden;
+      display: inline-block;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink {
+      0%, 50% { border-color: var(--primary); }
+      51%, 100% { border-color: transparent; }
+    }
+    .skill-bar {
+      background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 9999px;
+      position: relative;
+      overflow: hidden;
+    }
+    .skill-bar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      animation: shimmer 2s infinite;
+    }
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+    .nav-fixed {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-item {
+      position: relative;
+      padding-left: 40px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+    }
+    .timeline-item::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 20px;
+      width: 2px;
+      height: calc(100% + 20px);
+      background: var(--border);
+    }s
+    .timeline-item:last-child::after {
+      display: none;
+    }
+    .tech-badge {
+      background: rgba(59, 130, 246, 0.1);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+    .tech-badge:hover {
+      background: rgba(59, 130, 246, 0.2);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav id="navbar" class="nav-fixed py-4 px-6">
+    <div class="max-w-5xl mx-auto flex justify-between items-center">
+      <div class="text-xl font-bold text-gradient">Fouad Hamida</div>
+      <div class="hidden md:flex gap-6">
+        <a href="#home" class="text-secondary hover:text-primary transition-colors">Accueil</a>
+        <a href="#about" class="text-secondary hover:text-primary transition-colors">À propos</a>
+        <a href="#skills" class="text-secondary hover:text-primary transition-colors">Compétences</a>
+        <a href="#experience" class="text-secondary hover:text-primary transition-colors">Expérience</a>
+        <a href="#projects" class="text-secondary hover:text-primary transition-colors">Projets</a>
+        <a href="#contact" class="text-secondary hover:text-primary transition-colors">Contact</a>
+      </div>
+      <button id="mobileMenuBtn" class="md:hidden text-secondary">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="fixed inset-0 bg-primary/95 backdrop-blur-lg z-50 hidden">
+    <div class="flex flex-col items-center justify-center h-full gap-8">
+      <a href="#home" class="text-white text-xl hover:text-accent transition-colors">Accueil</a>
+      <a href="#about" class="text-white text-xl hover:text-accent transition-colors">À propos</a>
+      <a href="#skills" class="text-white text-xl hover:text-accent transition-colors">Compétences</a>
+      <a href="#experience" class="text-white text-xl hover:text-accent transition-colors">Expérience</a>
+      <a href="#projects" class="text-white text-xl hover:text-accent transition-colors">Projets</a>
+      <a href="#contact" class="text-white text-xl hover:text-accent transition-colors">Contact</a>
+      <button id="closeMobileMenu" class="mt-8 text-white/70 hover:text-white">
+        <i class="fas fa-times text-2xl"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-6 pt-24 pb-12">
+
+    <!-- Header / Hero -->
+    <header id="home" class="flex flex-col md:flex-row items-center gap-8 reveal">
+      <div class="w-40 h-40 rounded-full overflow-hidden ring-4 ring-primary/20 shadow-2xl shadow-primary/10">
+        <img src="photo.jpg" alt="Fouad Hamida" class="w-full h-full object-cover"/>
+      </div>
+
+      <div class="flex-1 text-center md:text-left">
+        <h1 class="text-4xl md:text-5xl font-bold mb-2">
+          <span class="text-gradient">Fouad Hamida</span>
+        </h1>
+        <p class="text-xl text-secondary mb-4">Cybersecurity Student & Full Stack Developer</p>
+
+        <div class="text-lg text-secondary mb-6">
+          <span class="typing" id="typed">Développeur Full Stack & étudiant en cybersécurité | Passionné par les challenges CTF & l'univers du hacking éthique | Toujours curieux d'apprendre et de relever de nouveaux défis tech.</span>
+        </div>
+
+        <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+          <a href="#contact" class="btn-primary px-6 py-3 rounded-lg font-medium shadow-lg">
+            <i class="fas fa-envelope mr-2"></i>Contactez-moi
+          </a>
+          <a href="#projects" class="btn-secondary px-6 py-3 rounded-lg font-medium">
+            <i class="fas fa-code mr-2"></i>Voir mes projets
+          </a>
+          <a href="#" id="downloadCv" class="btn-secondary px-6 py-3 rounded-lg font-medium">
+            <i class="fas fa-download mr-2"></i>Télécharger CV
+          </a>
+        </div>
+
+        <div class="flex gap-4 mt-6 justify-center md:justify-start">
+          <a href="https://www.linkedin.com/in/fouad-hamida-379495374" target="_blank" class="text-secondary hover:text-primary transition-colors">
+            <i class="fab fa-linkedin text-xl"></i>
+          </a>
+          <a href="https://github.com/fouad-2006" target="_blank" class="text-secondary hover:text-primary transition-colors">
+            <i class="fab fa-github text-xl"></i>
+          </a>
+          <a href="#" class="text-secondary hover:text-primary transition-colors">
+            <i class="fab fa-twitter text-xl"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Skills -->
+    <section id="skills" class="mt-12 reveal glass p-8 rounded-xl">
+      <h2 class="text-2xl font-bold text-gradient mb-2">Compétences techniques</h2>
+      <p class="text-secondary">Tech stack et domaines d'expertise</p>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Frontend -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-semibold text-primary flex items-center gap-2">
+            <i class="fas fa-laptop-code"></i> Frontend
+          </h3>
+          <div class="space-y-3">
+            <div class="skill-item">
+              <div class="flex justify-between items-center mb-2">
+                <div class="flex items-center gap-2">
+                  <i class="fab fa-react text-cyan-400"></i>
+                  <span class="font-medium">React</span>
+                </div>
+                <span class="text-sm text-secondary">75%</span>
+              </div>
+              <div class="w-full bg-slate-700 rounded-full h-2">
+                <div class="skill-bar h-2 rounded-full" style="width:75%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="flex justify-between items-center mb-2">
+                <div class="flex items-center gap-2">
+                  <i class="fab fa-html5 text-orange-400"></i>
+                  <span class="font-medium">HTML/CSS/Tailwind</span>
+                </div>
+                <span class="text-sm text-secondary">90%</span>
+              </div>
+              <div class="w-full bg-slate-700 rounded-full h-2">
+                <div class="skill-bar h-2 rounded-full" style="width:90%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="flex justify-between items-center mb-2">
+                <div class="flex items-center gap-2">
+                  <i class="fab fa-js text-yellow-400"></i>
+                  <span class="font-medium">JavaScript</span>
+                </div>
+                <span class="text-sm text-secondary">80%</span>
+              </div>
+              <div class="w-full bg-slate-700 rounded-full h-2">
+                <div class="skill-bar h-2 rounded-full" style="width:80%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backend -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-semibold text-primary flex items-center gap-2">
+            <i class="fas fa-server"></i> Backend
+          </h3>
+          <div class="space-y-3">
+            <div class="skill-item">
+              <div class="flex justify-between items-center mb-2">
+                <div class="flex items-center gap-2">
+                  <i class="fab fa-python text-blue-400"></i>
+                  <span class="font-medium">Python</span>
+                </div>
+                <span class="text-sm text-secondary">90%</span>
+              </div>
+              <div class="w-full bg-slate-700 rounded-full h-2">
+                <div class="skill-bar h-2 rounded-full" style="width:90%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="flex justify-between items-center mb-2">
+                <div class="flex items-center gap-2">
+                  <i class="fas fa-bolt text-green-400"></i>
+                  <span class="font-medium">FastAPI</span>
+                </div>
+                <span class="text-sm text-secondary">85%</span>
+              </div>
+              <div class="w-full bg-slate-700 rounded-full h-2">
+                <div class="skill-bar h-2 rounded-full" style="width:85%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="flex justify-between items-center mb-2">
+                <div class="flex items-center gap-2">
+                  <i class="fab fa-java text-red-400"></i>
+                  <span class="font-medium">Java</span>
+                </div>
+                <span class="text-sm text-secondary">60%</span>
+              </div>
+              <div class="w-full bg-slate-700 rounded-full h-2">
+                <div class="skill-bar h-2 rounded-full" style="width:60%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tools & Others -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-semibold text-primary flex items-center gap-2">
+            <i class="fas fa-tools"></i> Outils & Autres
+          </h3>
+          <div class="space-y-3">
+            <div class="skill-item">
+              <div class="flex justify-between items-center mb-2">
+                <div class="flex items-center gap-2">
+                  <i class="fab fa-git-alt text-orange-500"></i>
+                  <span class="font-medium">Git/GitHub</span>
+                </div>
+                <span class="text-sm text-secondary">85%</span>
+              </div>
+              <div class="w-full bg-slate-700 rounded-full h-2">
+                <div class="skill-bar h-2 rounded-full" style="width:85%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="flex justify-between items-center mb-2">
+                <div class="flex items-center gap-2">
+                  <i class="fab fa-figma text-purple-400"></i>
+                  <span class="font-medium">Figma</span>
+                </div>
+                <span class="text-sm text-secondary">70%</span>
+              </div>
+              <div class="w-full bg-slate-700 rounded-full h-2">
+                <div class="skill-bar h-2 rounded-full" style="width:70%"></div>
+              </div>
+            </div>
+            <div class="skill-item">
+              <div class="flex justify-between items-center mb-2">
+                <div class="flex items-center gap-2">
+                  <i class="fas fa-code text-blue-500"></i>
+                  <span class="font-medium">C/C++</span>
+                </div>
+                <span class="text-sm text-secondary">65%</span>
+              </div>
+              <div class="w-full bg-slate-700 rounded-full h-2">
+                <div class="skill-bar h-2 rounded-full" style="width:65%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cybersecurity -->
+        <div class="space-y-4">
+          <h3 class="text-lg font-semibold text-primary flex items-center gap-2">
+            <i class="fas fa-shield-alt"></i> Cybersécurité
+          </h3>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <span class="tech-badge">Penetration Testing</span>
+            <span class="tech-badge">CTF Challenges</span>
+            <span class="tech-badge">Network Security</span>
+            <span class="tech-badge">Ethical Hacking</span>
+            <span class="tech-badge">Vulnerability Assessment</span>
+            <span class="tech-badge">Security Auditing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="mt-12 reveal glass p-8 rounded-xl">
+      <h2 class="text-2xl font-bold text-gradient mb-2">Expérience</h2>
+      <p class="text-secondary">Mon parcours professionnel et académique</p>
+
+      <div class="mt-8 space-y-6">
+        <!-- Education -->
+        <div class="timeline-item">
+          <div class="glass p-6 rounded-lg">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+              <h3 class="text-lg font-semibold text-primary">Étudiant en Cybersécurité</h3>
+              <span class="text-sm text-secondary">2023 — Présent</span>
+            </div>
+            <p class="text-secondary mb-2">Université / École d'ingénieur</p>
+            <p class="text-secondary">Spécialisation en sécurité informatique, cryptographie et tests d'intrusion. Projets pratiques en hacking éthique et analyse de vulnérabilités.</p>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <span class="tech-badge">Sécurité réseau</span>
+              <span class="tech-badge">Cryptographie</span>
+              <span class="tech-badge">Tests d'intrusion</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projects Experience -->
+        <div class="timeline-item">
+          <div class="glass p-6 rounded-lg">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+              <h3 class="text-lg font-semibold text-primary">Développeur Full Stack Freelance</h3>
+              <span class="text-sm text-secondary">2022 — Présent</span>
+            </div>
+            <p class="text-secondary mb-2">Projets indépendants</p>
+            <p class="text-secondary">Développement d'applications web complètes pour divers clients. Gestion de projets de A à Z, de la conception à la déploiement en passant par l'architecture backend et l'interface utilisateur.</p>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <span class="tech-badge">React</span>
+              <span class="tech-badge">FastAPI</span>
+              <span class="tech-badge">Python</span>
+              <span class="tech-badge">Tailwind CSS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hackathons -->
+        <div class="timeline-item">
+          <div class="glass p-6 rounded-lg">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+              <h3 class="text-lg font-semibold text-primary">Participant Hackathons & CTF</h3>
+              <span class="text-sm text-secondary">2021 — Présent</span>
+            </div>
+            <p class="text-secondary mb-2">Compétitions et événements</p>
+            <p class="text-secondary">Participation active à des hackathons et des compétitions CTF (Capture The Flag). Développement rapide de prototypes et résolution de défis de sécurité dans des environnements contrôlés.</p>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <span class="tech-badge">CTF</span>
+              <span class="tech-badge">Hackathon</span>
+              <span class="tech-badge">Team Work</span>
+              <span class="tech-badge">Problem Solving</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="mt-12 reveal glass p-8 rounded-xl">
+      <h2 class="text-2xl font-bold text-gradient mb-2">À propos</h2>
+      <p class="text-secondary">Passionné par la technologie et la sécurité</p>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-8">
+        <div>
+          <p class="text-secondary leading-relaxed">
+            Développeur Full Stack et étudiant passionné en cybersécurité. J'aime relever des défis techniques complexes,
+            que ce soit dans le développement d'applications modernes ou dans l'analyse de sécurité.
+          </p>
+          <p class="text-secondary leading-relaxed mt-4">
+            Ma curiosité me pousse à explorer constamment de nouvelles technologies et à participer à des projets innovants.
+            Les challenges CTF et les hackathons sont pour moi des occasions parfaites de tester mes compétences et d'apprendre.
+          </p>
+        </div>
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center">
+              <i class="fas fa-shield-alt text-primary"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold">Cybersécurité</h4>
+              <p class="text-sm text-secondary">Tests d'intrusion, audit de sécurité</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-lg bg-secondary/20 flex items-center justify-center">
+              <i class="fas fa-code text-secondary"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold">Développement</h4>
+              <p class="text-sm text-secondary">Full Stack, applications web modernes</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-lg bg-accent/20 flex items-center justify-center">
+              <i class="fas fa-trophy text-accent"></i>
+            </div>
+            <div>
+              <h4 class="font-semibold">Compétitions</h4>
+              <p class="text-sm text-secondary">CTF, hackathons, défis techniques</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a href="#projects" class="btn-primary px-6 py-3 rounded-lg font-medium">
+          <i class="fas fa-rocket mr-2"></i>Découvrir mes projets
+        </a>
+        <a href="#contact" class="btn-secondary px-6 py-3 rounded-lg font-medium">
+          <i class="fas fa-comment mr-2"></i>Me contacter
+        </a>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="mt-12">
+      <h2 class="text-2xl font-bold text-gradient mb-2">Projets phares</h2>
+      <p class="text-secondary">Mes réalisations les plus récentes</p>
+
+      <div class="mt-8 grid gap-6">
+        <!-- AdVise AI -->
+        <article class="glass p-6 rounded-xl reveal hover:scale-[1.02] transition-transform">
+          <div class="flex flex-col md:flex-row gap-6">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                  <i class="fas fa-brain text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold">AdVise AI</h3>
+              </div>
+              <p class="text-sm text-secondary mb-3">Juillet 2025 — Présent</p>
+              <p class="text-secondary leading-relaxed mb-4">
+                Plateforme IA intelligente pour aider les entreprises à croître sur les réseaux sociaux.
+                Modèle fine-tuné pour le marketing social, identification d'audiences optimales et
+                génération de contenus engageants.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">FastAPI</span>
+                <span class="tech-badge">Machine Learning</span>
+                <span class="tech-badge">React</span>
+              </div>
+              <div class="flex gap-4">
+                <a href="https://github.com/fouad-2006/AdVize-AI" target="_blank" class="text-primary hover:text-primary/80 flex items-center gap-2">
+                  <i class="fab fa-github"></i> Voir le code
+                </a>
+                <a href="#" class="text-secondary hover:text-primary flex items-center gap-2">
+                  <i class="fas fa-external-link-alt"></i> Demo
+                </a>
+              </div>
+            </div>
+            <div class="md:w-56 md:flex-none">
+              <img src="assets/logoadvise.png" alt="AdVise AI" class="w-full h-40 object-contain rounded-lg bg-slate-800/50"/>
+            </div>
+          </div>
+        </article>
+
+        <!-- Attendify -->
+        <article class="glass p-6 rounded-xl reveal hover:scale-[1.02] transition-transform">
+          <div class="flex flex-col md:flex-row gap-6">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-green-500 to-teal-600 flex items-center justify-center">
+                  <i class="fas fa-qrcode text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold">Attendify</h3>
+              </div>
+              <p class="text-sm text-secondary mb-3">Juillet 2025 — Présent</p>
+              <p class="text-secondary leading-relaxed mb-4">
+                Application web modernisant les systèmes de présence via QR code et reconnaissance faciale.
+                Accessible avec matériel minimal, intégration IA pour un suivi précis et réduction de la charge administrative.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">OpenCV</span>
+                <span class="tech-badge">Face Recognition</span>
+                <span class="tech-badge">React</span>
+              </div>
+              <div class="flex gap-4">
+                <a href="https://github.com/zoncagit/attendify" target="_blank" class="text-primary hover:text-primary/80 flex items-center gap-2">
+                  <i class="fab fa-github"></i> Voir le code
+                </a>
+                <a href="#" class="text-secondary hover:text-primary flex items-center gap-2">
+                  <i class="fas fa-external-link-alt"></i> Demo
+                </a>
+              </div>
+            </div>
+            <div class="md:w-56 md:flex-none">
+              <img src="assets/photo_2025-07-03_17-41-12.jpg" alt="Attendify" class="w-full h-40 object-cover rounded-lg bg-slate-800/50"/>
+            </div>
+          </div>
+        </article>
+
+        <!-- GreenLink -->
+        <article class="glass p-6 rounded-xl reveal hover:scale-[1.02] transition-transform">
+          <div class="flex flex-col md:flex-row gap-6">
+            <div class="flex-1">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-emerald-500 to-green-600 flex items-center justify-center">
+                  <i class="fas fa-leaf text-white"></i>
+                </div>
+                <h3 class="text-xl font-bold">GreenLink</h3>
+              </div>
+              <p class="text-sm text-secondary mb-3">Juin 2025</p>
+              <p class="text-secondary leading-relaxed mb-4">
+                Plateforme collaborative pour le suivi des problèmes environnementaux en temps réel.
+                Promotion d'initiatives écologiques et suggestions IA pour des opportunités de durabilité.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-4">
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">FastAPI</span>
+                <span class="tech-badge">React</span>
+                <span class="tech-badge">PostgreSQL</span>
+              </div>
+              <div class="flex gap-4">
+                <a href="#" class="text-primary hover:text-primary/80 flex items-center gap-2">
+                  <i class="fab fa-github"></i> Voir le code
+                </a>
+                <a href="#" class="text-secondary hover:text-primary flex items-center gap-2">
+                  <i class="fas fa-external-link-alt"></i> Demo
+                </a>
+              </div>
+            </div>
+            <div class="md:w-56 md:flex-none">
+              <img src="assets/greenlink.png" alt="GreenLink" class="w-full h-40 object-cover rounded-lg bg-slate-800/50"/>
+            </div>
+          </div>
+        </article>
+
+        <!-- Guidini -->
+        <article class="glass p-6 rounded-xl reveal hover:scale-[1.02] transition-transform">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center">
+              <i class="fas fa-graduation-cap text-white"></i>
+            </div>
+            <h3 class="text-xl font-bold">Guidini</h3>
+          </div>
+          <p class="text-sm text-secondary mb-3">2025</p>
+          <p class="text-secondary leading-relaxed mb-4">
+            Plateforme d'orientation pour les nouveaux arrivants dans le monde de l'informatique.
+            Mentorat et ressources structurées pour résoudre le problème des parcours d'apprentissage dispersés.
+          </p>
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="tech-badge">React</span>
+            <span class="tech-badge">Node.js</span>
+            <span class="tech-badge">MongoDB</span>
+            <span class="tech-badge">UI/UX Design</span>
+          </div>
+          <div class="flex gap-4">
+            <a href="#" class="text-primary hover:text-primary/80 flex items-center gap-2">
+              <i class="fab fa-github"></i> Voir le code
+            </a>
+            <a href="#" class="text-secondary hover:text-primary flex items-center gap-2">
+              <i class="fas fa-external-link-alt"></i> Demo
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="mt-12 reveal glass p-8 rounded-xl">
+      <h2 class="text-2xl font-bold text-gradient mb-2">Contact</h2>
+      <p class="text-secondary">Discutons de votre prochain projet</p>
+
+      <div class="mt-8 grid md:grid-cols-2 gap-8">
+        <div>
+          <form id="contactForm" class="space-y-4">
+            <div>
+              <label for="name" class="block text-sm font-medium text-secondary mb-2">Nom</label>
+              <input type="text" id="name" name="name" required
+                     class="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                     placeholder="Votre nom">
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-medium text-secondary mb-2">Email</label>
+              <input type="email" id="email" name="email" required
+                     class="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                     placeholder="votre@email.com">
+            </div>
+            <div>
+              <label for="message" class="block text-sm font-medium text-secondary mb-2">Message</label>
+              <textarea id="message" name="message" rows="4" required
+                     class="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none"
+                     placeholder="Votre message..."></textarea>
+            </div>
+            <button type="submit" class="btn-primary w-full py-3 rounded-lg font-medium">
+              <i class="fas fa-paper-plane mr-2"></i>Envoyer le message
+            </button>
+          </form>
+        </div>
+        
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-lg font-semibold mb-4">Autres moyens de me contacter</h3>
+            <div class="space-y-4">
+              <a href="mailto:Fouad.www1@gmail.com" class="flex items-center gap-3 text-secondary hover:text-primary transition-colors">
+                <div class="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center">
+                  <i class="fas fa-envelope text-primary"></i>
+                </div>
+                <div>
+                  <p class="font-medium">Email</p>
+                  <p class="text-sm">Fouad.www1@gmail.com</p>
+                </div>
+              </a>
+              
+              <a href="https://www.linkedin.com/in/fouad-hamida-379495374" target="_blank" class="flex items-center gap-3 text-secondary hover:text-primary transition-colors">
+                <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                  <i class="fab fa-linkedin text-blue-400"></i>
+                </div>
+                <div>
+                  <p class="font-medium">LinkedIn</p>
+                  <p class="text-sm">Connectons-nous</p>
+                </div>
+              </a>
+              
+              <a href="https://github.com/fouad-2006" target="_blank" class="flex items-center gap-3 text-secondary hover:text-primary transition-colors">
+                <div class="w-10 h-10 rounded-lg bg-slate-600/20 flex items-center justify-center">
+                  <i class="fab fa-github text-slate-400"></i>
+                </div>
+                <div>
+                  <p class="font-medium">GitHub</p>
+                  <p class="text-sm">Voir mes projets</p>
+                </div>
+              </a>
+            </div>
+          </div>
+          
+          <div class="glass p-4 rounded-lg">
+            <h4 class="font-medium mb-2">Disponibilité</h4>
+            <p class="text-sm text-secondary">Ouvert aux opportunités freelance et aux collaborations sur des projets innovants. Temps de réponse habituel : 24-48h.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-16 glass p-8 rounded-xl">
+      <div class="grid md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-lg font-bold text-gradient mb-4">Fouad Hamida</h3>
+          <p class="text-secondary text-sm leading-relaxed">
+            Développeur Full Stack passionné par la cybersécurité et les défis techniques.
+            Toujours prêt à collaborer sur des projets innovants.
+          </p>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold mb-4">Navigation rapide</h4>
+          <div class="space-y-2">
+            <a href="#home" class="block text-secondary hover:text-primary transition-colors text-sm">Accueil</a>
+            <a href="#about" class="block text-secondary hover:text-primary transition-colors text-sm">À propos</a>
+            <a href="#skills" class="block text-secondary hover:text-primary transition-colors text-sm">Compétences</a>
+            <a href="#projects" class="block text-secondary hover:text-primary transition-colors text-sm">Projets</a>
+            <a href="#contact" class="block text-secondary hover:text-primary transition-colors text-sm">Contact</a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold mb-4">Réseaux sociaux</h4>
+          <div class="flex gap-3">
+            <a href="https://www.linkedin.com/in/fouad-hamida-379495374" target="_blank" class="w-10 h-10 rounded-lg bg-slate-800/50 flex items-center justify-center text-secondary hover:text-primary hover:bg-slate-700/50 transition-all">
+              <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="https://github.com/fouad-2006" target="_blank" class="w-10 h-10 rounded-lg bg-slate-800/50 flex items-center justify-center text-secondary hover:text-primary hover:bg-slate-700/50 transition-all">
+              <i class="fab fa-github"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-lg bg-slate-800/50 flex items-center justify-center text-secondary hover:text-primary hover:bg-slate-700/50 transition-all">
+              <i class="fab fa-twitter"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-8 pt-6 border-t border-slate-800 text-center">
+        <p class="text-secondary text-sm">
+          © 2025 Fouad Hamida — Construit avec <i class="fas fa-heart text-red-500"></i> et beaucoup de <i class="fas fa-coffee text-brown-400"></i>
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Mobile menu handling
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const closeMobileMenu = document.getElementById('closeMobileMenu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.remove('hidden');
+    });
+    
+    closeMobileMenu.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+    });
+    
+    // Close mobile menu when clicking on links
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Typing animation with better performance
+    (function(){
+      const el = document.getElementById('typed');
+      if (!el) return;
+      
+      const full = el.textContent;
+      el.textContent = '';
+      let i = 0;
+      
+      function step(){
+        if (i <= full.length){
+          el.textContent = full.slice(0, i);
+          i++;
+          setTimeout(step, 30);
+        } else {
+          el.classList.remove('typing');
+        }
+      }
+      
+      el.classList.add('typing');
+      step();
+    })();
+
+    // Enhanced reveal on scroll with intersection observer
+    function setupRevealOnScroll(){
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, observerOptions);
+      
+      document.querySelectorAll('.reveal').forEach(el => {
+        observer.observe(el);
+      });
+    }
+    
+    // Initialize reveal on scroll
+    setupRevealOnScroll();
+
+    // Smooth scroll for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          const offsetTop = target.offsetTop - 80;
+          window.scrollTo({
+            top: offsetTop,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    // Form handling
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form data
+      const formData = new FormData(this);
+      const data = Object.fromEntries(formData);
+      
+      // Here you would normally send data to a server
+      // For now, show a success message
+      const button = this.querySelector('button[type="submit"]');
+      const originalText = button.innerHTML;
+      
+      button.innerHTML = '<i class="fas fa-check mr-2"></i>Message envoyé!';
+      button.classList.add('bg-green-600');
+      button.disabled = true;
+      
+      // Reset form after 3 seconds
+      setTimeout(() => {
+        this.reset();
+        button.innerHTML = originalText;
+        button.classList.remove('bg-green-600');
+        button.disabled = false;
+      }, 3000);
+      
+      console.log('Form data:', data);
+    });
+
+    // Download CV handler
+    document.getElementById('downloadCv').addEventListener('click', function(e){
+      e.preventDefault();
+      // Create a more professional modal instead of alert
+      const modal = document.createElement('div');
+      modal.className = 'fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50';
+      modal.innerHTML = `
+        <div class="glass p-6 rounded-xl max-w-md mx-4">
+          <h3 class="text-lg font-bold mb-2">CV disponible prochainement</h3>
+          <p class="text-secondary mb-4">Mon CV sera bientôt disponible. En attendant, vous pouvez me contacter directement pour plus d'informations.</p>
+          <button class="btn-primary w-full" onclick="this.closest('.fixed').remove()">
+            Compris
+          </button>
+        </div>
+      `;
+      document.body.appendChild(modal);
+    });
+
+    // Add some interactive effects
+    document.addEventListener('DOMContentLoaded', () => {
+      // Add hover effect to cards
+      const cards = document.querySelectorAll('.glass');
+      cards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+          card.style.transform = 'translateY(-2px)';
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'translateY(0)';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
